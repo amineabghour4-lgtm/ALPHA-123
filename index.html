@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="Secure P2P File Transfer - No server, no upload, direct transfer">
+    <title>File Transfer App</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/icon-192.svg">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.svg">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <img src="./assets/images/logo.svg" alt="File Transfer App" class="logo" onerror="this.style.display='none'">
+                <h1>File Transfer App</h1>
+            </div>
+            <p class="tagline">Secure Peer-to-Peer File Transfer</p>
+        </header>
+
+        <main class="main-content">
+            <div class="mode-selection">
+                <h2>Choose Your Role</h2>
+                <p class="description">Transfer files directly between devices without any server. Your files never leave your network.</p>
+                
+                <div class="mode-cards">
+                    <a href="./sender.html" class="mode-card sender-card">
+                        <div class="mode-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <h3>Send Files</h3>
+                        <p>Select files and generate a session ID for receivers to connect</p>
+                    </a>
+
+                    <a href="./receiver.html" class="mode-card receiver-card">
+                        <div class="mode-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </div>
+                        <h3>Receive Files</h3>
+                        <p>Enter a session ID to connect and receive files</p>
+                    </a>
+                </div>
+            </div>
+
+            <section class="features">
+                <h2>How It Works</h2>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <div class="feature-icon">🔒</div>
+                        <h4>End-to-End Secure</h4>
+                        <p>Files transfer directly between devices using WebRTC encryption</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <h4>Fast Transfer</h4>
+                        <p>Direct P2P connection means maximum speed, no server bottleneck</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🚫</div>
+                        <h4>No Upload</h4>
+                        <p>Files never touch any server, complete privacy guaranteed</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✅</div>
+                        <h4>Integrity Verified</h4>
+                        <p>SHA-256 hash verification ensures file integrity</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>File Transfer App &copy; 2024 - Zero Backend, Full Privacy</p>
+            <p class="pwa-status" id="pwaStatus"></p>
+        </footer>
+    </div>
+
+    <script src="./js/app.js" type="module"></script>
+</body>
+</html>

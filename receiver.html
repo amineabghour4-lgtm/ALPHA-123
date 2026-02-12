@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="Receive files securely via P2P">
+    <title>Receive Files - File Transfer App</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/icon-192.svg">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.svg">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <a href="./index.html" class="back-link">← Back</a>
+                <h1>Receive Files</h1>
+            </div>
+        </header>
+
+        <main class="main-content receiver-page">
+            <!-- Connection Status -->
+            <section class="status-section">
+                <div class="connection-status">
+                    <span class="status-indicator" id="statusIndicator"></span>
+                    <span class="status-text" id="statusText">Not Connected</span>
+                </div>
+                <div class="state-badge" id="stateBadge">idle</div>
+            </section>
+
+            <!-- Connect Section -->
+            <section class="connect-section">
+                <h3>Connect to Sender</h3>
+                <div class="connect-form">
+                    <div class="input-group">
+                        <label for="peerIdInput">Enter Session ID</label>
+                        <input type="text" id="peerIdInput" class="session-id-input" placeholder="Enter sender's session ID">
+                    </div>
+                    <button id="connectBtn" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Connect
+                    </button>
+                </div>
+                <button id="disconnectBtn" class="btn btn-danger" style="display:none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                    Disconnect
+                </button>
+            </section>
+
+            <!-- Save Location -->
+            <section class="save-section">
+                <h3>Save Location</h3>
+                <div class="save-location-info" id="saveLocationInfo">
+                    <p class="hint" id="fsaStatus">Checking File System Access API support...</p>
+                </div>
+                <button id="selectFolderBtn" class="btn btn-secondary" style="display:none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    Select Save Folder
+                </button>
+                <div class="selected-folder" id="selectedFolder" style="display:none;">
+                    <span class="folder-icon">📁</span>
+                    <span class="folder-name" id="folderName">-</span>
+                    <button id="changeFolderBtn" class="btn btn-text btn-small">Change</button>
+                </div>
+            </section>
+
+            <!-- Transfer Progress -->
+            <section class="transfer-section" id="transferSection" style="display:none;">
+                <h3>Receiving Files</h3>
+                <div class="transfer-info">
+                    <div class="current-file" id="currentFile">-</div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                    <div class="transfer-stats">
+                        <span id="transferredBytes">0 B</span>
+                        <span id="totalBytes">/ 0 B</span>
+                        <span class="transfer-speed" id="transferSpeed">- MB/s</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Received Files -->
+            <section class="received-section" id="receivedSection" style="display:none;">
+                <h3>Received Files</h3>
+                <div class="received-files-list" id="receivedFilesList"></div>
+            </section>
+
+            <!-- Dashboard -->
+            <section class="dashboard-section">
+                <h3>Transfer Dashboard</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalFilesReceived">0</div>
+                        <div class="stat-label">Files Received</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalBytesReceived">0 B</div>
+                        <div class="stat-label">Data Received</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="duplicatesSkipped">0</div>
+                        <div class="stat-label">Duplicates Skipped</div>
+                    </div>
+                </div>
+
+                <div class="history-list" id="historyList">
+                    <p class="no-history">No transfer history yet</p>
+                </div>
+            </section>
+
+            <!-- Logs -->
+            <section class="logs-section">
+                <h3>
+                    Activity Log
+                    <button id="clearLogsBtn" class="btn btn-text btn-small">Clear</button>
+                </h3>
+                <div class="log-container" id="logContainer">
+                    <div class="log-entry info">Ready to connect...</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p class="pwa-status" id="pwaStatus"></p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="./js/common.js"></script>
+    <script src="./js/receiver.js"></script>
+    <script src="./js/app.js" type="module"></script>
+</body>
+</html>

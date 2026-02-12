@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="Send files securely via P2P">
+    <title>Send Files - File Transfer App</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/icon-192.svg">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.svg">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <a href="./index.html" class="back-link">← Back</a>
+                <h1>Send Files</h1>
+            </div>
+        </header>
+
+        <main class="main-content sender-page">
+            <!-- Connection Status -->
+            <section class="status-section">
+                <div class="connection-status">
+                    <span class="status-indicator" id="statusIndicator"></span>
+                    <span class="status-text" id="statusText">Initializing...</span>
+                </div>
+                <div class="state-badge" id="stateBadge">idle</div>
+            </section>
+
+            <!-- Session Section -->
+            <section class="session-section">
+                <div class="session-display">
+                    <label>Your Session ID</label>
+                    <div class="session-id-container">
+                        <input type="text" id="sessionId" readonly class="session-id-input" placeholder="Generating...">
+                        <button id="copySessionBtn" class="btn btn-icon" title="Copy Session ID">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="hint">Share this ID with the receiver</p>
+                </div>
+
+                <div class="session-controls">
+                    <button id="regenerateSessionBtn" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 2v6h-6"/>
+                            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+                            <path d="M3 22v-6h6"/>
+                            <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+                        </svg>
+                        Regenerate Session
+                    </button>
+                    <button id="newSessionBtn" class="btn btn-outline">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14"/>
+                            <path d="M5 12h14"/>
+                        </svg>
+                        New Session
+                    </button>
+                </div>
+            </section>
+
+            <!-- Connected Peers -->
+            <section class="peers-section" id="peersSection" style="display:none;">
+                <h3>Connected Peers</h3>
+                <div class="peers-list" id="peersList"></div>
+            </section>
+
+            <!-- File Selection -->
+            <section class="file-section">
+                <h3>Select Files to Send</h3>
+                <div class="file-drop-zone" id="fileDropZone">
+                    <input type="file" id="fileInput" multiple hidden>
+                    <div class="drop-content">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Drag & drop files here or click to browse</p>
+                    </div>
+                </div>
+
+                <div class="selected-files" id="selectedFiles"></div>
+
+                <button id="sendFilesBtn" class="btn btn-primary btn-large" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                    Send Files
+                </button>
+            </section>
+
+            <!-- Transfer Progress -->
+            <section class="transfer-section" id="transferSection" style="display:none;">
+                <h3>Transfer Progress</h3>
+                <div class="transfer-info">
+                    <div class="current-file" id="currentFile">-</div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                    <div class="transfer-stats">
+                        <span id="transferredBytes">0 B</span>
+                        <span id="totalBytes">/ 0 B</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transfer History / Dashboard -->
+            <section class="dashboard-section">
+                <h3>Transfer Dashboard</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalFilesSent">0</div>
+                        <div class="stat-label">Files Sent</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalBytesSent">0 B</div>
+                        <div class="stat-label">Data Sent</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="connectedPeers">0</div>
+                        <div class="stat-label">Connected</div>
+                    </div>
+                </div>
+
+                <div class="history-list" id="historyList">
+                    <p class="no-history">No transfer history yet</p>
+                </div>
+            </section>
+
+            <!-- Logs -->
+            <section class="logs-section">
+                <h3>
+                    Activity Log
+                    <button id="clearLogsBtn" class="btn btn-text btn-small">Clear</button>
+                </h3>
+                <div class="log-container" id="logContainer">
+                    <div class="log-entry info">Initializing sender...</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p class="pwa-status" id="pwaStatus"></p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="./js/common.js"></script>
+    <script src="./js/sender.js"></script>
+    <script src="./js/app.js" type="module"></script>
+</body>
+</html>
